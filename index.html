@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteVLA: Vision Language Models That Take Notes for Non-Markovian Manipulation Tasks</title>
+<meta name="description" content="NoteVLA: Vision Language Models That Take Notes for Non-Markovian Manipulation Tasks">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./static/css/site.css">
+</head>
+<body>
+<div class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="#hero"><b>Note</b><b>VLA</b></a>
+  <div class="nav-links"><a href="#film">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real">Real robot</a></div>
+  <a class="nav-cta" href="#watch">Watch the video</a>
+</div></div>
+
+<section id="hero"><div class="wrap">
+  <span class="pill"><i></i>Anonymous submission</span>
+  <img class="wordmark" src="./static/images/notevla-wordmark.png" width="1000" height="187" alt="NoteVLA">
+  <h1>Vision Language Models That Take Notes for Non-Markovian Manipulation Tasks</h1>
+  <p class="tagline">Object trajectories as short-term memory, structured language notes as long-term memory.</p>
+  <div class="btns"><a class="btn primary" href="#watch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video</a><a class="btn" href="#method">Method</a><a class="btn" href="#results">Results</a><a class="btn" href="#real">Real robot</a></div>
+</div></section>
+
+<section id="film" data-nav="dark"><div class="wrap">
+  <header class="sh rv"><div class="rule"></div><h2>Overview</h2>
+    <p class="lead">NoteVLA enables VLAs to take notes over long horizons by decoupling memory across timescales and modalities: the trajectories of task-relevant objects over the last action chunk serve as short-term memory, and a three-level structured language memory serves as long-term memory that an external agent can audit.</p></header>
+  <figure class="theater rv" id="watch" style="margin:0">
+    <video id="demo" src="./static/videos/demo.mp4" poster="./static/images/demo-cover.jpg" controls playsinline preload="metadata"></video>
+    <div class="chapters" id="chapters"><button type="button" data-t="5.3"><b><em>0:05</em>Architecture</b><span>how NoteVLA takes notes</span></button><button type="button" data-t="59.8"><b><em>0:59</em>Memory updates</b><span>the notes at every query</span></button><button type="button" data-t="97.8"><b><em>1:37</em>Simulation</b><span>success and recovery</span></button><button type="button" data-t="188.7"><b><em>3:08</em>Real robot</b><span>three memory-dependent tasks</span></button></div>
+  </figure>
+  <ol class="flow rv" aria-label="The four parts of the video"><li><button type="button" data-t="5.3"><img src="./static/images/chapter-1.jpg" alt="" loading="lazy"><b>1. Architecture</b><span>how NoteVLA takes notes</span></button></li><li><button type="button" data-t="59.8"><img src="./static/images/chapter-2.jpg" alt="" loading="lazy"><b>2. Memory updates</b><span>the notes at every query</span></button></li><li><button type="button" data-t="97.8"><img src="./static/images/chapter-3.jpg" alt="" loading="lazy"><b>3. Simulation</b><span>success and recovery</span></button></li><li><button type="button" data-t="188.7"><img src="./static/images/chapter-4.jpg" alt="" loading="lazy"><b>4. Real robot</b><span>three memory-dependent tasks</span></button></li></ol>
+  <details class="rv"><summary>Abstract</summary><p class="abs">Most vision-language-action (VLA) models predict actions solely from the current observation, yet many long-horizon tasks are fundamentally non-Markovian: two trajectories sharing the same instruction and current observation can require different expert actions. Existing representations struggle to balance fidelity, efficiency, and interpretability: conditioning on full observation histories incurs prohibitive computational overhead, continuous latent states sacrifice interpretability, and high-level abstractions discard the fine-grained recent dynamics. We introduce NoteVLA, a framework that enables VLAs to actively “take notes” over long horizons by decoupling memory across timescales and modalities. For short-term memory, we track task-relevant objects online from RGB and annotate their trajectories over only the last action chunk directly on the current image. Grounded in this visual evidence, NoteVLA then progressively updates a three-level structured language memory from recording object motions (Action), checklist progress (Subtask) to termination status (Task). Moreover, because subtask transitions are formulated as explicit text edits, an off-the-shelf external VLM agent can verify completion claims against before-and-after images and rectify errors at test time without retraining the policy. Experimental results demonstrate substantial gains, improving average success rates from 21.5% to 58.5% (64.6% with external agent verification) across 26 tasks on RoboMemArena, from 65.2% to 93.0% across 10 tasks on LIBERO-Mem, and from 0%–25% to 65%–90% across three memory-dependent tasks on a physical Dobot arm.</p></details>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <header class="sh rv"><div class="rule"></div><h2>Method</h2><p class="lead">NoteVLA overlays object trajectories from the last action chunk on the front camera image and updates a three-level language memory that an external agent can audit.</p></header>
+  <figure class="card figure rv"><img src="./static/images/notevla-overview.png" width="1917" height="1017" alt="Comparison of visual, latent, and text memories with NoteVLA's combination of recent object trajectories, structured notes, and optional verification."></figure>
+  <div class="grid3">
+    <div class="card feat a rv"><div class="k">Short-term memory</div><h3>Object trajectories</h3><p>Task-relevant objects are tracked online from RGB, and their trajectories over only the last action chunk are annotated directly on the current image.</p></div>
+    <div class="card feat b rv"><div class="k">Long-term memory</div><h3>Structured language notes</h3><p>Grounded in this visual evidence, a three-level memory is updated: object motions (Action), checklist progress (Subtask) and termination status (Task).</p></div>
+    <div class="card feat c rv"><div class="k">Optional</div><h3>External agent verification</h3><p>Because subtask transitions are explicit text edits, an off-the-shelf VLM agent can verify completion claims against before-and-after images at test time, without retraining the policy.</p></div>
+  </div>
+</div></section>
+
+<section id="results" style="padding-top:0"><div class="wrap">
+  <header class="sh rv"><div class="rule"></div><h2>Results</h2><p class="lead">Average success rate of &pi;<sub>0.5</sub> and of NoteVLA on two simulation benchmarks and on a physical Dobot arm.</p></header>
+  <div class="grid3" style="margin-top:0">
+    <div class="card stat rv"><div class="n"><s>21.5%</s><i>&rarr;</i><u>58.5%</u></div><h3>RoboMemArena</h3><p>26 tasks; 64.6% with external agent verification</p><small>&pi;<sub>0.5</sub> &rarr; NoteVLA</small></div>
+    <div class="card stat rv"><div class="n"><s>65.2%</s><i>&rarr;</i><u>93.0%</u></div><h3>LIBERO-Mem</h3><p>10 tasks</p><small>&pi;<sub>0.5</sub> &rarr; NoteVLA</small></div>
+    <div class="card stat rv"><div class="n"><s>0&ndash;25%</s><i>&rarr;</i><u>65&ndash;90%</u></div><h3>Real robot</h3><p>three memory-dependent tasks</p><small>&pi;<sub>0.5</sub> &rarr; NoteVLA</small></div>
+  </div>
+  <div class="two">
+    <figure class="card figure sim rv"><img src="./static/images/notevla-simulation-results.png" width="942" height="705" loading="lazy" alt="NoteVLA scores 58.5% on RoboMemArena and 93.0% on LIBERO-Mem, reaching 64.6% and 94.0% with external verification."><figcaption>Task success rates across 26 RoboMemArena tasks and 10 LIBERO-Mem tasks, including variants with external verification.</figcaption></figure>
+    <figure class="card figure rv"><img src="./static/images/notevla-real-world.png" width="1947" height="624" loading="lazy" alt="Dobot arm setup and four keyframes for each real-world task: cup counting, bowl swap, and lifting a bowl three times."><figcaption>Real-world robot setup and key frames for cup counting, bowl swap, and repeated lifting. Red circles mark what the robot finds under each cup.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="real" data-nav="dark"><div class="wrap">
+  <header class="sh rv"><div class="rule"></div><h2>Real robot</h2><p class="lead">Rollouts on the three memory-dependent tasks, grouped by model. All videos play at the original speed.</p></header>
+  <div class="model ours rv"><h3>NoteVLA <span>ours</span></h3><div class="clips"><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_cup_counting.mp4"></video><figcaption>Cup counting<span>with the external agent</span></figcaption></figure><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_bowl_swap_notevla.mp4"></video><figcaption>Bowl swap</figcaption></figure><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_lift_3_times.mp4"></video><figcaption>Lift 3 times</figcaption></figure></div></div>
+  <div class="model rv"><h3>&pi;<sub>0.5</sub> <span>baseline</span></h3><div class="clips"><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_cup_counting_pi05.mp4"></video><figcaption>Cup counting<span>failure: skips lifting the middle cup during counting</span></figcaption></figure><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_bowl_swap_pi05.mp4"></video><figcaption>Bowl swap<span>failure: keeps moving the bowls</span></figcaption></figure><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_lift_3_times_pi05.mp4"></video><figcaption>Lift 3 times<span>failure: continues lifting after completing three lifts</span></figcaption></figure><figure class="clip"><video controls muted loop playsinline preload="metadata" src="./static/videos/real_lift_3_times_pi05_hold.mp4"></video><figcaption>Lift 3 times<span>failure: lifts once and keeps holding the bowl</span></figcaption></figure></div></div>
+</div></section>
+<footer>NoteVLA &middot; anonymous submission</footer>
+<script>
+(function(){
+  var nav=document.getElementById('nav'),v=document.getElementById('demo'),dark=[].slice.call(document.querySelectorAll('[data-nav="dark"]'));
+  var links=[].slice.call(document.querySelectorAll('.nav-links a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var y=70,d=false;dark.forEach(function(s){var r=s.getBoundingClientRect();if(r.top+ (s.id==='film'?150:0)<=y&&r.bottom>y)d=true});nav.classList.toggle('dark',d);
+    var cur=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=innerHeight*0.4)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var ch=[].slice.call(document.querySelectorAll('#chapters button'));
+  function seek(t){v.currentTime=t;v.play();document.getElementById('watch').scrollIntoView({behavior:'smooth',block:'center'})}
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){seek(parseFloat(b.dataset.t))})});
+  v.addEventListener('timeupdate',function(){var k=-1;ch.forEach(function(b,i){if(v.currentTime>=parseFloat(b.dataset.t)-0.05)k=i});ch.forEach(function(b,i){b.classList.toggle('on',i===k)})});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)})}
+  else [].forEach.call(document.querySelectorAll('.rv'),function(e){e.classList.add('in')});
+})();
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</body>
+</html>
